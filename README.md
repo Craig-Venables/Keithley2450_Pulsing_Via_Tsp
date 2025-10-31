@@ -1,6 +1,6 @@
 # TSP Testing GUI - Standalone Version
 
-This is a standalone version of the TSP Testing GUI for Keithley 2450 SourceMeter devices. It has been extracted from the main Switchbox_GUI project and includes all necessary files to run independently.You need to put the 2450 in TSP mode before this will work
+This is a standalone version of the TSP Testing GUI for Keithley 2450 SourceMeter devices. It has been extracted from the main Switchbox_GUI project and includes all necessary files to run independently.You need to put the 2450 in TSP mode before this will work. I havnt fully tested but i thought it would be worth sharing. Im not sure if i will update this directly again if you want/need an update let me know or see my other repo. If i make it public
 
 ## Purpose
 
@@ -123,4 +123,5 @@ This standalone version maintains the same license and usage terms as the origin
 - **Version:** 1.0 (Standalone)
 - **Date:** October 31, 2025
 - **Extracted from:** Switchbox_GUI main project
+
 
