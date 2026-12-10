@@ -1,127 +1,45 @@
-# TSP Testing GUI - Standalone Version
+# Keithley pulse testing
 
-This is a standalone version of the TSP Testing GUI for Keithley 2450 SourceMeter devices. It has been extracted from the main Switchbox_GUI project and includes all necessary files to run independently.You need to put the 2450 in TSP mode before this will work. I havnt fully tested but i thought it would be worth sharing. Im not sure if i will update this directly again if you want/need an update let me know or see my other repo. If i make it public
+Standalone program for pulsing memristors on a Keithley 2450 (TSP) or 2400 (SCPI). The same window also lists the 4200 tests. Optical tests are at the bottom of the menu and can be left alone.
 
-## Purpose
+## Run the program
 
-This GUI provides fast, buffer-based pulse testing with real-time visualization for the Keithley 2450 SourceMeter using TSP (Test Script Processor) commands. It supports a wide variety of test patterns including:
+Download **Pulse_Testing_GUI.zip** from the latest [GitHub Release](https://github.com/Craig-Venables/Keithley2450_Pulsing_Via_Tsp/releases). Unzip the whole folder, then start `Pulse_Testing_GUI.exe`. Keep the folder together. The program will not start from the exe file alone.
 
-- Pulse-Read-Repeat patterns
-- Multi-pulse sequences
-- Width sweeps
-- Potentiation-Depression cycles
-- Endurance testing
-- Relaxation characterization
-- And more...
+On first launch it writes `Json_Files` next to the exe (presets and the terminal choice). Measured data is saved under `Documents\Data_folder\Pulse_Testing`.
 
-## Requirements
+## Using it
 
-- **Python 3.7 or higher**
-- **Keithley 2450 SourceMeter** in TSP mode
-- **PyVISA** and **PyVISA-py** for instrument communication
-- Required Python packages (see `requirements.txt`)
+The window opens on **keithley2450_sim**, so the menu is the 2450 test list and nothing is sent to an instrument until you connect.
 
-## Installation
+1. Choose the instrument in the connection bar.
+   - **keithley2450_sim** runs the tests with no hardware. Use this to learn the menu.
+   - **keithley2450** is the real 2450. The address is a VISA resource such as `USB0::0x05E6::0x2450::...::INSTR`. Pick front or rear terminals before connecting.
+   - **keithley2400** is the real 2400 on GPIB.
+2. Pick a test. Retention and endurance are first. Optical tests are last.
+3. Set the voltages, the pulse width, and how many pulses. The time-unit box is ns, µs, ms, or s. It starts on ms.
+4. **Time to Complete (s)** stretches the gap between repetitions so the run lasts about that long. It does not change the pulse width. On paired pulse it does not change the interpulse gap.
+5. Run. The graph updates from the readings. Save writes the data file and a plot.
 
-1. **Clone or download this repository**
+## Timing limits
 
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+- **2450:** source pulses can be as short as 50 µs. A current reading uses the fastest integration (NPLC 0.01), about 200 µs on 50 Hz mains and about 167 µs on 60 Hz. A read cannot be shorter than that. Check anything under 100 µs on a scope.
+- **2400:** the shortest pulse is 10 ms. Each voltage step is a GPIB command. A shorter width is raised to 10 ms.
 
-3. **Ensure your Keithley 2450 is in TSP mode:**
-   - On the instrument: MENU → System → Settings → Command Set → TSP
-   - The GUI will not work if the instrument is in SCPI mode
+20 ns pulses are a 4200 PMU feature, not a 2450 or 2400 feature.
 
-## Usage
-
-1. **Connect your Keithley 2450** via USB, GPIB, or Ethernet
-
-2. **Run the GUI:**
-   ```bash
-   python main.py
-   ```
-
-3. **In the GUI:**
-   - Enter or detect your instrument address (e.g., `USB0::0x05E6::0x2450::04496615::INSTR`)
-   - Click "Connect" to establish connection
-   - Select a test pattern from the dropdown
-   - Configure test parameters
-   - Click "Run Test" to execute
-
-## Configuration Files
-
-The GUI uses JSON configuration files stored in the `Json_Files/` directory:
-
-- `tsp_gui_config.json` - Default terminal settings (front/rear)
-- `tsp_gui_save_config.json` - Save location preferences
-- `tsp_test_presets.json` - Test parameter presets
-
-These files are created automatically with defaults if they don't exist.
-
-## File Structure
+## Run from source
 
 ```
-TSP_Testing_GUI_Standalone/
-├── main.py                          # Entry point - run this to start the GUI
-├── TSP_Testing_GUI.py               # Main GUI implementation
-├── Equipment/                       # Instrument controllers
-│   ├── __init__.py
-│   └── SMU_AND_PMU/
-│       ├── __init__.py
-│       ├── Keithley2450_TSP.py     # TSP instrument controller
-│       └── keithley2450_tsp_scripts.py  # Test script implementations
-├── Measurments/                     # Data formatting utilities
-│   ├── __init__.py
-│   └── data_formats.py              # Data formatting and file saving
-├── Json_Files/                      # Configuration files
-│   ├── tsp_gui_config.json
-│   ├── tsp_gui_save_config.json
-│   └── tsp_test_presets.json
-├── requirements.txt                 # Python dependencies
-└── README.md                        # This file
+py -3.11 -m venv .venv-build
+.venv-build\Scripts\python -m pip install -r requirements.txt
+.venv-build\Scripts\python TSP_Testing_GUI.py
 ```
 
-## Features
+Build the exe (from this folder):
 
-- **Fast TSP-based pulse generation** - Pulses as short as 50µs
-- **Real-time visualization** - Live plotting during test execution
-- **Comprehensive test patterns** - 15+ different test types
-- **Data saving** - Automatic saving with metadata headers
-- **Test presets** - Save and load test parameter configurations
-- **Error diagnostics** - Built-in error checking and reporting
+```
+.venv-build\Scripts\python packaging\build_pulse_testing_gui.py
+```
 
-## Troubleshooting
-
-**"Could not connect to instrument"**
-- Ensure instrument is powered on
-- Check VISA resource address is correct
-- Verify instrument is in **TSP mode** (not SCPI mode)
-- Check USB/GPIB/Ethernet cable connection
-
-**"Script already exists" errors**
-- The GUI automatically clears scripts, but if you see this, try disconnecting and reconnecting
-
-**Import errors**
-- Ensure all dependencies are installed: `pip install -r requirements.txt`
-- Verify you're running from the correct directory
-
-## Notes
-
-- All test data is saved automatically with comprehensive metadata
-- The GUI supports both structured (sample/device) and simple save locations
-- Test presets can be saved and loaded for reproducible experiments
-- The instrument must remain in TSP mode throughout use
-
-## License
-
-This standalone version maintains the same license and usage terms as the original project.
-
-## Version
-
-- **Version:** 1.0 (Standalone)
-- **Date:** October 31, 2025
-- **Extracted from:** Switchbox_GUI main project
-
-
+The folder `dist\Pulse_Testing_GUI` is what you zip and hand out.

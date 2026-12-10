@@ -1,0 +1,1172 @@
+{
+  "Pulse-Read-Repeat": {
+    "description": "Pattern: Initial Read → (Pulse → Read → Delay) × N",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width",
+      "read_voltage",
+      "num_cycles"
+    ]
+  },
+  "Multi-Pulse-Then-Read": {
+    "description": "Pattern: Initial Read → (Pulse×N → Read×M) × Cycles",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses_per_read",
+      "pulse_width",
+      "num_cycles"
+    ]
+  },
+  "Width Sweep": {
+    "description": "Pattern: Initial Read, (Pulse→Read)×N, Reset (per width)",
+    "plot_type": "width_vs_resistance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Pulse Widths"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_widths",
+      "read_voltage",
+      "num_pulses_per_width"
+    ]
+  },
+  "Width Sweep (Full)": {
+    "description": "Pattern: Initial Read, (Pulse(measured)→Read)×N, Reset (per width)",
+    "plot_type": "width_vs_resistance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Pulse Widths"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_widths",
+      "read_voltage",
+      "num_pulses_per_width"
+    ]
+  },
+  "Potentiation-Depression Cycle": {
+    "description": "Pattern: Initial Read → Gradual SET (LRS) → Gradual RESET (HRS)",
+    "plot_type": "pot_dep_cycle",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "pulse_width",
+      "steps"
+    ]
+  },
+  "Potentiation Only": {
+    "description": "Pattern: Initial Read → Repeated SET pulses with reads",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "pulse_width",
+      "read_voltage",
+      "num_pulses"
+    ]
+  },
+  "Depression Only": {
+    "description": "Pattern: Initial Read → Repeated RESET pulses with reads",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "reset_voltage",
+      "pulse_width",
+      "read_voltage",
+      "num_pulses"
+    ]
+  },
+  "Endurance Test": {
+    "description": "Pattern: Initial Read → (SET → Read → RESET → Read) × N",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Cycle Number"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "pulse_width",
+      "num_cycles"
+    ]
+  },
+  "Pulse-Multi-Read": {
+    "description": "Pattern: Initial Read → (Pulse × M) → Read × N",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width",
+      "num_pulses",
+      "read_voltage",
+      "num_reads"
+    ]
+  },
+  "Multi-Read Only": {
+    "description": "Pattern: Just reads, no pulses",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "read_voltage",
+      "num_reads"
+    ]
+  },
+  "Relaxation After Multi-Pulse": {
+    "description": "Pattern: 1×Read → N×Pulse → N×Read",
+    "plot_type": "relaxation_reads",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "read_voltage",
+      "num_reads"
+    ]
+  },
+  "Relaxation After Multi-Pulse With Pulse Measurement": {
+    "description": "Pattern: 1×Read → N×Pulse(measured) → N×Read",
+    "plot_type": "relaxation_all",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "read_voltage",
+      "num_reads"
+    ]
+  },
+  "Current Range Finder": {
+    "description": "Find optimal current measurement range",
+    "plot_type": "range_finder",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "test_voltage",
+      "num_reads_per_range",
+      "current_ranges"
+    ]
+  },
+  "IV Sweep (Hysteresis)": {
+    "description": "Voltage-Current hysteresis loop",
+    "plot_type": "iv_sweep",
+    "expected_columns": [
+      "Voltage",
+      "Current",
+      "Time"
+    ],
+    "key_parameters": [
+      "voltage",
+      "sweep_rate"
+    ]
+  },
+  "PMU Pulse-Read": {
+    "description": "Pulse measurement with reads",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Time",
+      "Voltage",
+      "Current",
+      "Resistance"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "read_voltage"
+    ]
+  },
+  "Laser and Read": {
+    "description": "Pattern: CH1 continuous reads, CH2 independent laser pulse\nPhoto-induced effects, laser-assisted switching, time-resolved photoconductivity",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "read_voltage",
+      "read_width",
+      "laser_voltage_high",
+      "laser_width",
+      "num_reads"
+    ]
+  },
+  "⚠️ SMU Slow Pulse Measure": {
+    "description": "⚠️ IMPORTANT: Uses SMU (not PMU) - Much slower but supports longer pulses\nPattern: Single pulse → Measure resistance during pulse\nUse for very slow pulses (milliseconds to seconds), relaxation studies",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width",
+      "i_range"
+    ]
+  },
+  "⚠️ SMU Endurance": {
+    "description": "⚠️ IMPORTANT: Uses SMU (not PMU) - Much slower but supports longer pulses\nPattern: (SET pulse → Read → RESET pulse → Read) × N cycles\nUse for endurance cycling with slow pulses (milliseconds to seconds)",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "set_duration",
+      "reset_duration",
+      "num_cycles"
+    ]
+  },
+  "⚠️ SMU Retention": {
+    "description": "⚠️ IMPORTANT: Uses SMU (not PMU) - Much slower but supports longer pulses\nPattern: Initial Read → Pulse → Read @ t1 → Read @ t2 → Read @ t3... (retention over time)\nMeasures initial state, then how resistance changes over time after a single pulse",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_duration",
+      "read_voltage",
+      "num_reads",
+      "delay_between_reads"
+    ]
+  },
+  "⚠️ SMU Retention (Pulse Measured)": {
+    "description": "⚠️ IMPORTANT: Uses SMU (not PMU) - Much slower but supports longer pulses\nPattern: (SET pulse+measure → Read → RESET pulse+measure → Read) × N cycles\nMeasures resistance DURING SET/RESET pulses (not just after)",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "set_duration",
+      "reset_duration",
+      "num_cycles"
+    ]
+  },
+  "Log Retention": {
+    "description": "Log-spaced retention reads for publication decay fitting",
+    "plot_type": "log_retention",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "t_min_s",
+      "t_max_s",
+      "num_reads"
+    ]
+  },
+  "Volatile Screening": {
+    "description": "Volatile vs non-volatile screening with auto verdict",
+    "plot_type": "volatile_screening",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "burst_t_max_s",
+      "num_reads",
+      "schedule_mode"
+    ]
+  },
+  "Endurance (SET / RESET)": {
+    "description": "Initial read, then (SET, read, RESET, read) x N. Does the memristor still switch?",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Cycle Number"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "pulse_width",
+      "num_cycles"
+    ]
+  },
+  "Endurance Burst (4200)": {
+    "description": "Same SET/RESET endurance, batched on the 4200.",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Cycle Number"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "pulse_width",
+      "num_cycles"
+    ]
+  },
+  "Retention (fast, 4200)": {
+    "description": "PMU baseline, program pulses, then fast retention reads.",
+    "plot_type": "retention",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_reads",
+      "pulse_width"
+    ]
+  },
+  "Retention (timed reads)": {
+    "description": "Program pulse, then reads on a fixed interval for the retention duration.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "read_every_s",
+      "retention_duration_s"
+    ]
+  },
+  "Retention (log time)": {
+    "description": "Program pulse, then log-spaced reads for a retention decay fit.",
+    "plot_type": "log_retention",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "t_min_s",
+      "t_max_s",
+      "num_reads"
+    ]
+  },
+  "Read–Write–Read": {
+    "description": "Read, write pulse, read. Resistance before and after one switch.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width",
+      "read_voltage",
+      "num_cycles"
+    ]
+  },
+  "Pulse Train then Read": {
+    "description": "Several pulses, then reads, repeated.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses_per_read",
+      "num_cycles"
+    ]
+  },
+  "Pulse then Repeated Reads": {
+    "description": "A pulse burst, then many reads to watch the state drift.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "num_reads"
+    ]
+  },
+  "Pulse Width Sweep (during-pulse current)": {
+    "description": "Width sweep that also records current during the pulse.",
+    "plot_type": "width_vs_resistance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Pulse Widths"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_widths",
+      "num_pulses_per_width"
+    ]
+  },
+  "Potentiation–Depression": {
+    "description": "Potentiation staircase then depression staircase.",
+    "plot_type": "pot_dep_cycle",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "steps",
+      "num_cycles"
+    ]
+  },
+  "Potentiation (LTP)": {
+    "description": "Repeated SET pulses. Conductance should step up.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "pulse_width",
+      "num_pulses"
+    ]
+  },
+  "Depression (LTD)": {
+    "description": "Repeated RESET pulses. Resistance should step up.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "reset_voltage",
+      "pulse_width",
+      "num_pulses"
+    ]
+  },
+  "Relaxation after Pulses": {
+    "description": "Pulses, then reads. How the resistance relaxes.",
+    "plot_type": "relaxation_reads",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "num_reads"
+    ]
+  },
+  "Relaxation (during-pulse current)": {
+    "description": "Relaxation reads plus the current measured during each pulse.",
+    "plot_type": "relaxation_all",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "num_reads"
+    ]
+  },
+  "Custom Voltage Pulse Train": {
+    "description": "User pattern of voltage pulses (1 = pulse, 0 = skip), with a read after each slot.",
+    "plot_type": "pulse_train",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_pattern",
+      "pulse_voltage",
+      "num_pulses"
+    ]
+  },
+  "Slow Pulse (measure on pulse)": {
+    "description": "One slow SMU pulse with the current measured while the pulse is on.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width"
+    ]
+  },
+  "Slow Endurance (measure on pulse)": {
+    "description": "Slow SET/RESET endurance with current measured on the pulses.",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "num_cycles"
+    ]
+  },
+  "Slow Retention": {
+    "description": "Slow program pulse, then reads separated by seconds.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_reads",
+      "delay_between_reads"
+    ]
+  },
+  "Slow Retention (during-pulse current)": {
+    "description": "Slow endurance-style retention that measures current during the pulses.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "num_cycles"
+    ]
+  },
+  "Paired Pulse (PPF / PPD)": {
+    "description": "Initial read, then (pulse 1, read, wait dt, pulse 2, read) x N. PPF/PPD index from the two reads.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase",
+      "Pair Index",
+      "Ppf Index"
+    ],
+    "key_parameters": [
+      "pulse1_voltage",
+      "pulse2_voltage",
+      "interpulse_delay",
+      "num_pairs"
+    ]
+  },
+  "Pulse then Read": {
+    "description": "Pulse, wait, read, repeated. Settled resistance after each pulse.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width",
+      "delay_after_pulse",
+      "num_cycles"
+    ]
+  },
+  "Varying Pulse Width": {
+    "description": "Same voltage at several widths, read after each pulse.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Pulse Widths"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_widths",
+      "pulses_per_width"
+    ]
+  },
+  "Voltage Amplitude Sweep": {
+    "description": "Step the pulse voltage. Read and reset at each amplitude.",
+    "plot_type": "voltage_sweep",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage_start",
+      "pulse_voltage_stop",
+      "pulse_voltage_step",
+      "num_pulses_per_voltage"
+    ]
+  },
+  "ISPP (step programming)": {
+    "description": "Each pulse a little larger until a target resistance or the voltage limit.",
+    "plot_type": "ispp",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "start_voltage",
+      "voltage_step",
+      "max_voltage",
+      "max_pulses"
+    ]
+  },
+  "Switching Threshold": {
+    "description": "Smallest SET or RESET voltage that switches the memristor.",
+    "plot_type": "threshold",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "direction",
+      "start_voltage",
+      "voltage_step",
+      "max_voltage"
+    ]
+  },
+  "Multilevel Programming": {
+    "description": "Reset, pulse train, read, for each target level.",
+    "plot_type": "multilevel",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "target_levels",
+      "pulse_voltage",
+      "num_pulses_per_level"
+    ]
+  },
+  "Laser + Read": {
+    "description": "CH1 reads while CH2 fires a laser pulse.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "read_voltage",
+      "laser_voltage_high",
+      "num_reads"
+    ]
+  },
+  "Read Only": {
+    "description": "Reads only, no programming pulses. Baseline and read disturb.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "read_voltage",
+      "num_reads"
+    ]
+  },
+  "Pulse Width Sweep": {
+    "description": "For each width: pulses, a read, then a reset. Resistance versus pulse width.",
+    "plot_type": "width_vs_resistance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Pulse Widths"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_widths",
+      "num_pulses_per_width"
+    ]
+  },
+  "Endurance": {
+    "description": "Initial read, then (SET, read, RESET, read) x N. Does the memristor still switch?",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Cycle Number"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "pulse_width",
+      "num_cycles"
+    ]
+  },
+  "Endurance Burst Test": {
+    "description": "Same SET/RESET endurance, batched on the 4200.",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Cycle Number"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "pulse_width",
+      "num_cycles"
+    ]
+  },
+  "Retention": {
+    "description": "PMU baseline, program pulses, then fast retention reads.",
+    "plot_type": "retention",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_reads",
+      "pulse_width"
+    ]
+  },
+  "Timed Retention": {
+    "description": "Program pulse, then reads on a fixed interval for the retention duration.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "read_every_s",
+      "retention_duration_s"
+    ]
+  },
+  "Read → Write → Read": {
+    "description": "Read, write pulse, read. Resistance before and after one switch.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width",
+      "read_voltage",
+      "num_cycles"
+    ]
+  },
+  "Pulse Train → Read": {
+    "description": "Several pulses, then reads, repeated.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses_per_read",
+      "num_cycles"
+    ]
+  },
+  "Pulse → Multi-Read": {
+    "description": "A pulse burst, then many reads to watch the state drift.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "num_reads"
+    ]
+  },
+  "Pulse Width Sweep (+ I)": {
+    "description": "Width sweep that also records current during the pulse.",
+    "plot_type": "width_vs_resistance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Pulse Widths"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_widths",
+      "num_pulses_per_width"
+    ]
+  },
+  "Pot / Dep Cycle": {
+    "description": "Potentiation staircase then depression staircase.",
+    "plot_type": "pot_dep_cycle",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "steps",
+      "num_cycles"
+    ]
+  },
+  "Potentiation": {
+    "description": "Repeated SET pulses. Conductance should step up.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "pulse_width",
+      "num_pulses"
+    ]
+  },
+  "Depression": {
+    "description": "Repeated RESET pulses. Resistance should step up.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "reset_voltage",
+      "pulse_width",
+      "num_pulses"
+    ]
+  },
+  "Relaxation": {
+    "description": "Pulses, then reads. How the resistance relaxes.",
+    "plot_type": "relaxation_reads",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "num_reads"
+    ]
+  },
+  "Relaxation (+ Pulse I)": {
+    "description": "Relaxation reads plus the current measured during each pulse.",
+    "plot_type": "relaxation_all",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_pulses",
+      "num_reads"
+    ]
+  },
+  "Electrical Pulse Train": {
+    "description": "User pattern of voltage pulses (1 = pulse, 0 = skip), with a read after each slot.",
+    "plot_type": "pulse_train",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_pattern",
+      "pulse_voltage",
+      "num_pulses"
+    ]
+  },
+  "SMU: Slow Pulse": {
+    "description": "One slow SMU pulse with the current measured while the pulse is on.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "pulse_width"
+    ]
+  },
+  "SMU: Endurance": {
+    "description": "Slow SET/RESET endurance with current measured on the pulses.",
+    "plot_type": "endurance",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "num_cycles"
+    ]
+  },
+  "SMU: Retention": {
+    "description": "Slow program pulse, then reads separated by seconds.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_reads",
+      "delay_between_reads"
+    ]
+  },
+  "SMU: Retention (+ Pulse I)": {
+    "description": "Slow endurance-style retention that measures current during the pulses.",
+    "plot_type": "time_series",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)"
+    ],
+    "key_parameters": [
+      "set_voltage",
+      "reset_voltage",
+      "num_cycles"
+    ]
+  },
+  "PMU Retention Test": {
+    "description": "PMU baseline, program pulses, then fast retention reads.",
+    "plot_type": "retention",
+    "expected_columns": [
+      "Measurement_Number",
+      "Timestamp(s)",
+      "Voltage(V)",
+      "Current(A)",
+      "Resistance(Ohm)",
+      "Phase"
+    ],
+    "key_parameters": [
+      "pulse_voltage",
+      "num_reads",
+      "pulse_width"
+    ]
+  }
+}
